@@ -1,0 +1,90 @@
+{"category": "exact_id", "gated": true, "qid": "exact_id-01", "query": "invoice INV-86913", "relevant_ids": ["INV-86913_header", "INV-86913_item0", "INV-86913_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-02", "query": "what is on invoice INV-76263?", "relevant_ids": ["INV-76263_header", "INV-76263_item0", "INV-76263_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-03", "query": "show me INV-30821", "relevant_ids": ["INV-30821_header", "INV-30821_item0", "INV-30821_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-04", "query": "details for INV-33796", "relevant_ids": ["INV-33796_header", "INV-33796_item0", "INV-33796_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-05", "query": "invoice INV-98080", "relevant_ids": ["INV-98080_header", "INV-98080_item0", "INV-98080_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-06", "query": "what is on invoice INV-67949?", "relevant_ids": ["INV-67949_header", "INV-67949_item0", "INV-67949_item1", "INV-67949_item2", "INV-67949_item3"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-07", "query": "show me INV-70481", "relevant_ids": ["INV-70481_header", "INV-70481_item0", "INV-70481_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-08", "query": "details for INV-77847", "relevant_ids": ["INV-77847_header", "INV-77847_item0", "INV-77847_item1", "INV-77847_item2", "INV-77847_item3"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-09", "query": "invoice INV-59027", "relevant_ids": ["INV-59027_header", "INV-59027_item0", "INV-59027_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-10", "query": "what is on invoice INV-49900?", "relevant_ids": ["INV-49900_header", "INV-49900_item0", "INV-49900_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-11", "query": "show me INV-10140", "relevant_ids": ["INV-10140_header", "INV-10140_item0", "INV-10140_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-12", "query": "details for INV-77581", "relevant_ids": ["INV-77581_header", "INV-77581_item0", "INV-77581_item1", "INV-77581_item2"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-13", "query": "invoice INV-92941", "relevant_ids": ["INV-92941_header", "INV-92941_item0", "INV-92941_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-14", "query": "what is on invoice INV-29901?", "relevant_ids": ["INV-29901_header", "INV-29901_item0", "INV-29901_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-15", "query": "show me INV-93419", "relevant_ids": ["INV-93419_header", "INV-93419_item0", "INV-93419_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-16", "query": "details for INV-94339", "relevant_ids": ["INV-94339_header", "INV-94339_item0", "INV-94339_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-17", "query": "invoice INV-76547", "relevant_ids": ["INV-76547_header", "INV-76547_item0", "INV-76547_item1"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-18", "query": "what is on invoice INV-72657?", "relevant_ids": ["INV-72657_header", "INV-72657_item0", "INV-72657_item1", "INV-72657_item2", "INV-72657_item3"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-19", "query": "show me INV-32589", "relevant_ids": ["INV-32589_header", "INV-32589_item0", "INV-32589_item1", "INV-32589_item2", "INV-32589_item3"]}
+{"category": "exact_id", "gated": true, "qid": "exact_id-20", "query": "details for INV-79239", "relevant_ids": ["INV-79239_header", "INV-79239_item0", "INV-79239_item1", "INV-79239_item2", "INV-79239_item3"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-01", "query": "how much did the stainless steel bolts cost", "relevant_ids": ["INV-33796_item1"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-02", "query": "copper wiring", "relevant_ids": ["INV-59027_item0"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-03", "query": "which invoice has steel springs?", "relevant_ids": ["INV-33796_item0"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-04", "query": "price of plasterboard sheets", "relevant_ids": ["INV-80333_item1"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-05", "query": "how much did the steel-toe boots cost", "relevant_ids": ["INV-76277_item1"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-06", "query": "steel pipe fittings", "relevant_ids": ["INV-68619_item1"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-07", "query": "which invoice has equipment hire?", "relevant_ids": ["INV-64920_item1"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-08", "query": "price of first aid kits", "relevant_ids": ["INV-70481_item1"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-09", "query": "how much did the nylon conduit cost", "relevant_ids": ["INV-22337_item1"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-10", "query": "pipe wrenches", "relevant_ids": ["INV-76263_item1"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-11", "query": "which invoice has pine skirting?", "relevant_ids": ["INV-41252_item2"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-12", "query": "price of skip hire", "relevant_ids": ["INV-21257_item3"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-13", "query": "how much did the welding visors cost", "relevant_ids": ["INV-76277_item0"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-14", "query": "aluminium hinges", "relevant_ids": ["INV-36983_item3"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-15", "query": "which invoice has polyethylene tubing?", "relevant_ids": ["INV-79239_item3"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-16", "query": "price of brass rivets", "relevant_ids": ["INV-25948_item2"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-17", "query": "how much did the nylon cable ties cost", "relevant_ids": ["INV-93358_item2"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-18", "query": "galvanised steel pipe fittings", "relevant_ids": ["INV-67949_item3"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-19", "query": "which invoice has led floodlights?", "relevant_ids": ["INV-55533_item2"]}
+{"category": "item_keyword", "gated": true, "qid": "item_keyword-20", "query": "price of nylon sheeting", "relevant_ids": ["INV-94339_item0"]}
+{"category": "word_form", "gated": true, "qid": "word_form-01", "query": "how much did the aluminium bracket cost", "relevant_ids": ["INV-77847_item1"], "variant": "plural"}
+{"category": "word_form", "gated": true, "qid": "word_form-02", "query": "how much did the laser-levels cost", "relevant_ids": ["INV-21257_item0"], "variant": "hyphen"}
+{"category": "word_form", "gated": true, "qid": "word_form-03", "query": "how much did the polyethylne hoses cost", "relevant_ids": ["INV-22337_item0"], "variant": "typo"}
+{"category": "word_form", "gated": true, "qid": "word_form-04", "query": "how much did the brass washer cost", "relevant_ids": ["INV-33399_item3"], "variant": "plural"}
+{"category": "word_form", "gated": true, "qid": "word_form-05", "query": "how much did the rubber-cable ties cost", "relevant_ids": ["INV-76263_item0"], "variant": "hyphen"}
+{"category": "word_form", "gated": true, "qid": "word_form-06", "query": "how much did the ruber valves cost", "relevant_ids": ["INV-67949_item0"], "variant": "typo"}
+{"category": "word_form", "gated": true, "qid": "word_form-07", "query": "how much did the polyethylene conduits cost", "relevant_ids": ["INV-21073_item1"], "variant": "plural"}
+{"category": "word_form", "gated": true, "qid": "word_form-08", "query": "how much did the galvanised-steel hooks cost", "relevant_ids": ["INV-76262_item2"], "variant": "hyphen"}
+{"category": "word_form", "gated": true, "qid": "word_form-09", "query": "how much did the poyethylene sheeting cost", "relevant_ids": ["INV-54299_item2"], "variant": "typo"}
+{"category": "word_form", "gated": true, "qid": "word_form-10", "query": "how much did the copper rivet cost", "relevant_ids": ["INV-37889_item1"], "variant": "plural"}
+{"category": "word_form", "gated": true, "qid": "word_form-11", "query": "how much did the stainless-steel pipe fittings cost", "relevant_ids": ["INV-49900_item0"], "variant": "hyphen"}
+{"category": "word_form", "gated": true, "qid": "word_form-12", "query": "how much did the rbber seals cost", "relevant_ids": ["INV-92941_item0"], "variant": "typo"}
+{"category": "word_form", "gated": true, "qid": "word_form-13", "query": "how much did the steel bolt cost", "relevant_ids": ["INV-86913_item1"], "variant": "plural"}
+{"category": "word_form", "gated": true, "qid": "word_form-14", "query": "how much did the copper-hinges cost", "relevant_ids": ["INV-29901_item1"], "variant": "hyphen"}
+{"category": "word_form", "gated": true, "qid": "word_form-15", "query": "how much did the pvc end cas cost", "relevant_ids": ["INV-15929_item0"], "variant": "typo"}
+{"category": "word_form", "gated": true, "qid": "word_form-16", "query": "how much did the brass screw cost", "relevant_ids": ["INV-98080_item1"], "variant": "plural"}
+{"category": "word_form", "gated": true, "qid": "word_form-17", "query": "how much did the brass-hooks cost", "relevant_ids": ["INV-76277_item3"], "variant": "hyphen"}
+{"category": "word_form", "gated": true, "qid": "word_form-18", "query": "how much did the coppr screws cost", "relevant_ids": ["INV-36983_item1"], "variant": "typo"}
+{"category": "word_form", "gated": true, "qid": "word_form-19", "query": "how much did the extension reel cost", "relevant_ids": ["INV-76262_item0"], "variant": "plural"}
+{"category": "word_form", "gated": true, "qid": "word_form-20", "query": "how much did the weatherproof-enclosures cost", "relevant_ids": ["INV-64920_item2"], "variant": "hyphen"}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-01", "query": "what was the total due on INV-93358?", "relevant_ids": ["INV-93358_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-02", "query": "which invoice was dated 2026-03-17?", "relevant_ids": ["INV-76262_header"]}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-03", "query": "what was the total due on INV-77947?", "relevant_ids": ["INV-77947_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-04", "query": "which invoice was dated 2026-08-06?", "relevant_ids": ["INV-15929_header"]}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-05", "query": "what was the total due on INV-49900?", "relevant_ids": ["INV-49900_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-06", "query": "which invoice was dated 2026-03-02?", "relevant_ids": ["INV-64920_header"]}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-07", "query": "what was the total due on INV-33796?", "relevant_ids": ["INV-33796_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-08", "query": "which invoice was dated 2026-01-04?", "relevant_ids": ["INV-88738_header"]}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-09", "query": "what was the total due on INV-41252?", "relevant_ids": ["INV-41252_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-10", "query": "which invoice was dated 2026-08-15?", "relevant_ids": ["INV-47426_header"]}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-11", "query": "what was the total due on INV-77847?", "relevant_ids": ["INV-77847_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-12", "query": "which invoice was dated 2026-02-04?", "relevant_ids": ["INV-77143_header"]}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-13", "query": "what was the total due on INV-94339?", "relevant_ids": ["INV-94339_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-14", "query": "which invoice was dated 2026-02-18?", "relevant_ids": ["INV-73240_header"]}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-15", "query": "what was the total due on INV-92941?", "relevant_ids": ["INV-92941_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-16", "query": "which invoice was dated 2026-09-17?", "relevant_ids": ["INV-29901_header"]}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-17", "query": "what was the total due on INV-23470?", "relevant_ids": ["INV-23470_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-18", "query": "which invoice was dated 2026-02-23?", "relevant_ids": ["INV-98080_header"]}
+{"category": "field_lookup", "field": "total_due", "gated": true, "qid": "field_lookup-19", "query": "what was the total due on INV-10140?", "relevant_ids": ["INV-10140_header"]}
+{"category": "field_lookup", "field": "date", "gated": true, "qid": "field_lookup-20", "query": "which invoice was dated 2026-06-03?", "relevant_ids": ["INV-67949_header"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-01", "query": "what did we buy to protect worker safety on site", "relevant_ids": ["INV-21257_item2", "INV-70481_item0", "INV-70481_item1"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-02", "query": "protection for the crew's hearing", "relevant_ids": ["INV-90443_item0"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-03", "query": "gear so staff are seen near traffic", "relevant_ids": ["INV-55533_item0"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-04", "query": "what did we pay to get rid of rubbish", "relevant_ids": ["INV-21257_item3", "INV-79239_item1"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-05", "query": "battery powered tools for making holes", "relevant_ids": ["INV-88738_item1"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-06", "query": "checking that a shelf is perfectly flat", "relevant_ids": ["INV-21257_item0", "INV-79239_item0"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-07", "query": "lighting for working outside at night", "relevant_ids": ["INV-55533_item2"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-08", "query": "protecting the electrics from tripping and overload", "relevant_ids": ["INV-88738_item0", "INV-90443_item1"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-09", "query": "keeping the building warm", "relevant_ids": ["INV-55533_item1"]}
+{"category": "paraphrase", "gated": false, "qid": "paraphrase-10", "query": "covering the top of the house", "relevant_ids": ["INV-21257_item1"]}

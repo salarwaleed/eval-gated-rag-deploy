@@ -1,0 +1,82 @@
+[project]
+name = "ragapi"
+version = "0.1.0"
+description = "RAG API with an offline mode and a retrieval eval gate."
+license = "MIT"
+requires-python = ">=3.14,<3.15"
+# Exact pins. Each is the newest release at least 14 days old on 2026-12-11
+# (released on or before 2026-11-27), except OpenTelemetry (1.46.1 / 0.67b1,
+# released 2026-12-04), accepted young as a reviewed exception for the stable
+# logs API.
+# [tool.uv] below enforces the same rule for every package in uv.lock.
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.54.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "numpy==2.5.5",
+    "rank-bm25==0.2.2",
+    "opentelemetry-api==1.46.1",
+    "opentelemetry-sdk==1.46.1",
+    "opentelemetry-exporter-otlp-proto-http==1.46.1",
+    "opentelemetry-instrumentation-fastapi==0.67b1",
+    "opentelemetry-instrumentation-logging==0.67b1",
+]
+
+[project.optional-dependencies]
+# Live mode only; imported lazily and not installed in the default image.
+gemini = ["google-genai==3.6.1"]
+
+[dependency-groups]
+eval = ["mlflow==3.18.0"]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+    "ruff==0.17.6",
+    "zizmor==1.33.1",
+    { include-group = "eval" },
+]
+
+[tool.uv]
+# 14-day age rule for the whole lock, transitive packages included.
+exclude-newer = "2026-11-28T00:00:00Z"
+
+# The one exception: every opentelemetry-* package in uv.lock, one exact key each.
+# tests/test_lock.py fails if this list and the lock's opentelemetry-* names differ.
+[tool.uv.exclude-newer-package]
+"opentelemetry-api" = "2026-12-05T00:00:00Z"
+"opentelemetry-exporter-http-transport" = "2026-12-05T00:00:00Z"
+"opentelemetry-exporter-otlp-common" = "2026-12-05T00:00:00Z"
+"opentelemetry-exporter-otlp-proto-common" = "2026-12-05T00:00:00Z"
+"opentelemetry-exporter-otlp-proto-http" = "2026-12-05T00:00:00Z"
+"opentelemetry-instrumentation" = "2026-12-05T00:00:00Z"
+"opentelemetry-instrumentation-asgi" = "2026-12-05T00:00:00Z"
+"opentelemetry-instrumentation-fastapi" = "2026-12-05T00:00:00Z"
+"opentelemetry-instrumentation-logging" = "2026-12-05T00:00:00Z"
+"opentelemetry-proto" = "2026-12-05T00:00:00Z"
+"opentelemetry-sdk" = "2026-12-05T00:00:00Z"
+"opentelemetry-semantic-conventions" = "2026-12-05T00:00:00Z"
+"opentelemetry-util-http" = "2026-12-05T00:00:00Z"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ragapi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S603"]  # fixed argv: sys.executable -c <literal>
+"scripts/make_corpus.py" = ["S311"]  # a seeded generator is the point: same files every run

@@ -1,0 +1,482 @@
+# CI: lint, tests, IaC checks and the eval gate, then build, scan, a real kind
+# deploy, and (main only) push to GHCR with a provenance attestation.
+#
+# Supply chain: every action is pinned to a commit SHA listed in docs/pins.md
+# (scripts/check_pins.py checks this in the lint job); CLI tools come from
+# tools.lock through scripts/install-tools.sh with sha256 checks, and Trivy's
+# release signature is verified with cosign before it is installed.
+# No job needs a repository secret, so fork pull requests run everything but push.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A superseded pull-request run is cancelled. A run on main never is, so a
+# push is never cut off between its steps by a newer run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: rag-api:ci
+  CLUSTER: rag
+  OUT: out
+  UV_VERSION: "0.13.10"
+  PYTHON_VERSION: "3.14"
+  KUBERNETES_VERSION: "1.37.0"
+  TRIVY_DISABLE_TELEMETRY: "true"
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # gitleaks scans the whole history
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: false
+
+      - name: Install pinned CLI tools
+        run: |
+          bash scripts/install-tools.sh "$RUNNER_TEMP/tools" actionlint hadolint kustomize kubeconform gitleaks
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+
+      - name: Python dependencies (locked)
+        run: uv sync --frozen
+
+      - name: ruff
+        run: |
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check .
+
+      - name: SHA-pin test
+        run: |
+          python3 scripts/check_pins.py --self-test
+          python3 scripts/check_pins.py
+
+      - name: actionlint
+        run: actionlint .github/workflows/*.yml examples/workflows/*.yml
+
+      - name: zizmor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --frozen zizmor .github/workflows/*.yml examples/workflows/*.yml
+
+      - name: hadolint
+        run: hadolint Dockerfile
+
+      - name: kustomize build | kubeconform (strict)
+        run: |
+          for overlay in kind prod-example; do
+            kustomize build "deploy/k8s/overlays/$overlay" \
+              | kubeconform -strict -summary -kubernetes-version "$KUBERNETES_VERSION" -
+          done
+
+      - name: Shell scripts parse, and none turns on command tracing
+        run: |
+          for f in scripts/*.sh scripts/e2e/*.sh; do bash -n "$f"; done
+          if grep -nE '^[[:space:]]*set[[:space:]]+-[a-wyz]*x' scripts/*.sh scripts/e2e/*.sh; then
+            echo "command tracing would print the API key" >&2
+            exit 1
+          fi
+
+      - name: gitleaks (full history)
+        run: gitleaks git --no-banner --redact --exit-code 1 .
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: false
+
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest -q
+
+  iac:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned CLI tools
+        run: |
+          bash scripts/install-tools.sh "$RUNNER_TEMP/tools" terraform tflint kustomize trivy
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+
+      - name: terraform fmt
+        working-directory: infra/terraform
+        run: terraform fmt -recursive -check -diff
+
+      - name: terraform init, validate, test (mock provider; no credentials)
+        working-directory: infra/terraform
+        run: |
+          for root in bootstrap envs/dev; do
+            echo "::group::$root"
+            terraform -chdir="$root" init -backend=false -lockfile=readonly -input=false
+            terraform -chdir="$root" validate
+            terraform -chdir="$root" test
+            echo "::endgroup::"
+          done
+
+      - name: tflint
+        working-directory: infra/terraform
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # plugin download rate limit only
+        run: |
+          tflint --init --config "$PWD/.tflint.hcl"
+          tflint --recursive --config "$PWD/.tflint.hcl"
+
+      # Fails closed: each target must report scanned files, Trivy must exit
+      # 0 or 1, and the deliberately bad fixture must produce a finding, which
+      # proves the embedded checks ran. Checks are the ones built into the
+      # pinned binary (--skip-check-update); nothing is fetched at run time.
+      - name: trivy config (Terraform, rendered manifests, Dockerfile)
+        run: |
+          mkdir -p "$OUT/trivy-config" "$OUT/rendered"
+          for overlay in kind prod-example; do
+            kustomize build "deploy/k8s/overlays/$overlay" > "$OUT/rendered/$overlay.yaml"
+          done
+          scan() {
+            local name=$1 target=$2 rc
+            set +e
+            trivy config --skip-check-update --skip-dirs '**/.terraform' \
+              --severity HIGH,CRITICAL --exit-code 1 --include-non-failures \
+              --format json --output "$OUT/trivy-config/$name.json" "$target"
+            rc=$?
+            set -e
+            case "$rc" in 0|1) ;; *) echo "trivy config failed to run on $target (exit $rc)" >&2; exit 1 ;; esac
+            jq -e '[.Results[]?] | length > 0' "$OUT/trivy-config/$name.json" > /dev/null \
+              || { echo "trivy config scanned no files in $target" >&2; exit 1; }
+            echo "$name: exit $rc, $(jq '[.Results[]?.Misconfigurations[]? | select(.Status == "FAIL")] | length' "$OUT/trivy-config/$name.json") HIGH/CRITICAL finding(s)"
+            return "$rc"
+          }
+          scan fixture scripts/e2e/fixtures/trivy-must-flag && { echo "the bad fixture produced no finding: checks are not running" >&2; exit 1; }
+          failed=0
+          scan terraform infra/terraform || failed=1
+          scan manifests "$OUT/rendered" || failed=1
+          scan dockerfile Dockerfile || failed=1
+          if [ "$failed" -ne 0 ]; then
+            echo "HIGH or CRITICAL config finding without an in-line reason" >&2
+            exit 1
+          fi
+
+      - name: Upload config scan reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trivy-config
+          path: ${{ env.OUT }}/trivy-config/
+          retention-days: 30
+          if-no-files-found: ignore
+
+  eval-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: false
+
+      - run: uv sync --frozen
+
+      # The gate runs first and needs nothing from MLflow (ADR 0009), so a
+      # retrieval regression shows here as the red step.
+      - name: Gate the default config
+        run: uv run --frozen python -m ragapi.eval.gate --config eval/configs/default.toml --out eval-results.json
+
+      # --expect-fail exits 0 only if the gate ran to the end and rejected the
+      # config on measured values; a crash or a pass both fail this step.
+      - name: Negative control - the regressed tokenizer must be rejected
+        run: uv run --frozen python -m ragapi.eval.gate --config eval/configs/regressed-tokenizer.toml --expect-fail
+
+      # A random canary stands in for both keys while MLflow logs. If it ever
+      # appears in mlruns/, a settings value leaked into tracking.
+      - name: Log all four configs to MLflow
+        run: |
+          canary="canary-$(openssl rand -hex 16)"
+          echo "::add-mask::$canary"
+          echo "$canary" > "$RUNNER_TEMP/canary"
+          RAG_API_KEY="$canary" GEMINI_API_KEY="$canary" MLFLOW_DISABLE_AGENT_HINT=1 \
+            uv run --frozen python -m ragapi.eval.tracking
+          cat eval-out/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      # The canary is read from its file (-f), never put on a command line.
+      # grep exits 1 for "not found"; 0 (found) and 2 (an error, such as a
+      # missing mlruns/) both fail the step.
+      - name: Canary must not appear in mlruns
+        run: |
+          set +e
+          grep -rqF -f "$RUNNER_TEMP/canary" mlruns/
+          rc=$?
+          set -e
+          case "$rc" in
+            1) echo "canary absent from mlruns/" ;;
+            0) echo "the canary key was found in mlruns/" >&2; exit 1 ;;
+            *) echo "grep could not search mlruns/ (exit $rc)" >&2; exit 1 ;;
+          esac
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: eval-results
+          path: eval-results.json
+          retention-days: 30
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mlruns
+          path: mlruns/
+          retention-days: 30
+          if-no-files-found: error
+
+  build:
+    needs: [lint, test, iac, eval-gate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      tar_sha256: ${{ steps.build.outputs.tar_sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build, self-test as non-root, save tar
+        id: build
+        env:
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          bash scripts/e2e/10-build.sh "$IMAGE" "$CLUSTER" "$OUT"
+          echo "tar_sha256=$(cat "$OUT/image.tar.sha256")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image
+          path: |
+            ${{ env.OUT }}/image.tar
+            ${{ env.OUT }}/image.tar.sha256
+          retention-days: 1
+          if-no-files-found: error
+
+  scan:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image
+          path: ${{ env.OUT }}
+
+      - name: Install Trivy (sha256 and release signature checked)
+        run: |
+          bash scripts/install-tools.sh "$RUNNER_TEMP/tools" trivy
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+
+      - name: Image scan, failing closed
+        env:
+          EXPECTED_TAR_SHA256: ${{ needs.build.outputs.tar_sha256 }}
+        run: bash scripts/e2e/20-scan.sh "$IMAGE" "$CLUSTER" "$OUT"
+
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-scan
+          path: |
+            ${{ env.OUT }}/trivy-image.json
+            ${{ env.OUT }}/trivy-image-all.json
+            ${{ env.OUT }}/sbom.cdx.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+  deploy-kind:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image
+          path: ${{ env.OUT }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: eval-results
+          path: ${{ env.OUT }}
+
+      - name: Install kind and kubectl
+        run: |
+          bash scripts/install-tools.sh "$RUNNER_TEMP/tools" kind kubectl
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+
+      - name: kind cluster and image load
+        env:
+          EXPECTED_TAR_SHA256: ${{ needs.build.outputs.tar_sha256 }}
+        run: bash scripts/e2e/30-kind-up.sh "$IMAGE" "$CLUSTER" "$OUT"
+
+      - name: Deploy (Secret from stdin, Pod Security restricted)
+        run: bash scripts/e2e/40-deploy.sh "$IMAGE" "$CLUSTER" "$OUT"
+
+      - name: Smoke and parity
+        run: bash scripts/e2e/50-smoke.sh "$IMAGE" "$CLUSTER" "$OUT"
+
+      - name: Telemetry reaches the collector
+        run: bash scripts/e2e/60-otel-check.sh "$IMAGE" "$CLUSTER" "$OUT"
+
+      - name: NetworkPolicy enforced
+        run: bash scripts/e2e/70-netpol-check.sh "$IMAGE" "$CLUSTER" "$OUT"
+
+      - name: Rolling restart with zero failed requests
+        run: bash scripts/e2e/80-rollout-check.sh "$IMAGE" "$CLUSTER" "$OUT"
+
+      - name: Diagnostics (allow-listed, key-checked)
+        id: diag
+        if: failure()
+        run: bash scripts/e2e/90-diagnostics.sh "$IMAGE" "$CLUSTER" "$OUT"
+
+      # Upload only a bundle the key check passed; 90 also deletes the bundle
+      # on any exit before the check finishes.
+      - name: Upload diagnostics
+        if: failure() && steps.diag.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kind-diagnostics
+          path: ${{ env.OUT }}/diagnostics/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Delete cluster
+        if: always()
+        run: bash scripts/e2e/99-kind-down.sh "$IMAGE" "$CLUSTER" "$OUT"
+
+  push:
+    needs: [build, scan, deploy-kind]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    steps:
+      # No checkout and no cache here: this job only publishes the tar that
+      # was scanned and deployed.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image
+          path: ${{ env.OUT }}
+
+      - name: Check the tar is the one that was scanned and deployed, then load it
+        env:
+          EXPECTED_TAR_SHA256: ${{ needs.build.outputs.tar_sha256 }}
+        run: |
+          echo "$EXPECTED_TAR_SHA256  $OUT/image.tar" | sha256sum --check --strict
+          docker load --input "$OUT/image.tar"
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      # Only the per-commit tag is pushed first; the attestation needs the
+      # pushed digest. The moving `main` tag follows only once the attestation
+      # verifies. If attesting fails, sha-<short> stays in GHCR without one and
+      # this job is red; `main` is not moved to an unattested image, assuming
+      # buildx's real copy writes what its dry run printed (read back after; a
+      # mismatch fails the job).
+      - name: Tag and push sha-<short>
+        id: push
+        run: |
+          name="ghcr.io/${GITHUB_REPOSITORY,,}"
+          short="${GITHUB_SHA::7}"
+          docker tag "$IMAGE" "$name:sha-$short"
+          docker push "$name:sha-$short"
+          digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$name:sha-$short")
+          digest=${digest#*@}
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "no pushed digest" >&2; exit 1; }
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ steps.push.outputs.name }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+      - name: Pull by digest and verify the attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ steps.push.outputs.name }}@${{ steps.push.outputs.digest }}
+        run: |
+          docker pull "$REF"
+          gh attestation verify "oci://$REF" --repo "$GITHUB_REPOSITORY"
+
+      # `main` is tagged by digest in the registry with --prefer-index=false,
+      # so buildx copies the verified manifest's bytes instead of wrapping them
+      # in a new index. A dry run first prints the bytes it would push (plus
+      # one newline); the tag is written only if they hash to the verified
+      # digest. Then `main` is read back and compared once more.
+      - name: Move the main tag to the verified digest
+        env:
+          NAME: ${{ steps.push.outputs.name }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          planned="$RUNNER_TEMP/main-manifest.json"
+          docker buildx imagetools create --prefer-index=false --dry-run --tag "$NAME:main" "$NAME@$DIGEST" > "$planned"
+          want="sha256:$(head -c -1 "$planned" | sha256sum | cut -d' ' -f1)"
+          [ "$want" = "$DIGEST" ] || { echo "the copy would be $want, not the verified $DIGEST; main not moved" >&2; exit 1; }
+          docker buildx imagetools create --prefer-index=false --tag "$NAME:main" "$NAME@$DIGEST"
+          got=$(docker buildx imagetools inspect "$NAME:main" --format '{{json .Manifest}}' | jq -r .digest)
+          [ "$got" = "$DIGEST" ] || { echo "main is $got, not the verified $DIGEST" >&2; exit 1; }
+          echo "main -> $DIGEST"

@@ -1,0 +1,59 @@
+# Created suspended by `kubectl apply -k`; scripts/e2e/50-smoke.sh starts it
+# once the rollout is complete. It runs the smoke checks and the parity run of
+# the golden set through the Service, from the same image as the API.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rag-smoke
+spec:
+  suspend: true
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        rag-client: "true"
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: smoke
+          image: rag-api
+          command: ["python", "-m", "ragapi.smoke"]
+          env:
+            - name: RAG_SMOKE_BASE_URL
+              value: http://rag-api:8000
+            - name: RAG_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rag-api-key
+                  key: key
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Mi

@@ -1,0 +1,104 @@
+# tools.lock: every CLI tool used locally and in CI, pinned by version and sha256.
+# Rule: each version is the newest release at least 14 days old on the day it was pinned.
+# scripts/install-tools.sh (Linux, CI) and scripts/install-tools.ps1 (Windows) read this file,
+# download the url, and refuse to install unless the file's sha256 equals the value here.
+# sha256 values are copied from the vendor's own checksum file (checksums_url), not from a summary.
+# Pinned on 2026-12-11.
+
+[terraform]
+version = "1.17.2"
+released = "2026-11-11"
+checksums_url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_SHA256SUMS"
+signature = "SHA256SUMS.sig verified with gpg: Good signature, HashiCorp key C874 011F 0AB4 0511 0D02 1055 3436 5D94 72D7 468F"
+note = "1.17.3 (2026-12-02) was younger than 14 days; stepped back"
+windows_amd64 = { url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_windows_amd64.zip", sha256 = "2244b7a379ea8c4b224a2eab411b7288f41ef36316fca27ae4b51b1cf2a53024" }
+linux_amd64 = { url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_amd64.zip", sha256 = "e6f16b2f0b137ee5729caa8c4e79a3bae4ee261acd198a1fcfa8584a6296605b" }
+
+[tflint]
+version = "0.66.0"
+released = "2026-11-08"
+checksums_url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/checksums.txt"
+windows_amd64 = { url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_windows_amd64.zip", sha256 = "e3acd1d89c735ce6e09108c9277f26076ebeb385c1f77a73c1cbf1826ed626a7" }
+linux_amd64 = { url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_linux_amd64.zip", sha256 = "22be11cadc25cd02401e94c0ccc91aa63467debb8485c2a755d98f4c0a9d1e2e" }
+
+[kubeconform]
+version = "0.8.0"
+released = "2026-06-04"
+checksums_url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/CHECKSUMS"
+windows_amd64 = { url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-windows-amd64.zip", sha256 = "e3f56102bcf4f50b034a567e2482a1c5330799983ddd655952310211aef73d93" }
+linux_amd64 = { url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz", sha256 = "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883" }
+
+[kustomize]
+version = "5.8.3"
+released = "2026-10-08"
+checksums_url = "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.8.3/checksums.txt"
+windows_amd64 = { url = "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.8.3/kustomize_v5.8.3_windows_amd64.zip", sha256 = "763c4040ff01435bfce39661072452ebdf1cf2808bb91f5708ab4420834fbd42" }
+linux_amd64 = { url = "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.8.3/kustomize_v5.8.3_linux_amd64.tar.gz", sha256 = "cb9e31198d3f63b44848bd0afc4c8efc56e6cfef9c93a4a39a211940e6decd61" }
+
+[actionlint]
+version = "1.7.12"
+released = "2026-03-30"
+checksums_url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_checksums.txt"
+windows_amd64 = { url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_windows_amd64.zip", sha256 = "6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9" }
+linux_amd64 = { url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz", sha256 = "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8" }
+
+[hadolint]
+version = "2.15.1"
+released = "2026-07-31"
+checksums_url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/checksums.sha256"
+note = "2.16.1 (2026-12-07) was younger than 14 days; stepped back"
+windows_amd64 = { url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-windows-x86_64.exe", sha256 = "01d927294962b5387f9ead4f18679158452be4f17c765ad0bdffe5264b9c7b0a" }
+linux_amd64 = { url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64", sha256 = "c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507" }
+
+[gitleaks]
+version = "8.30.1"
+released = "2026-03-21"
+checksums_url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_checksums.txt"
+windows_amd64 = { url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip", sha256 = "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e" }
+linux_amd64 = { url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz", sha256 = "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb" }
+
+[cosign]
+# PC only: used once to verify Trivy's sigstore signature.
+version = "3.1.6"
+released = "2026-11-25"
+checksums_url = "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign_checksums.txt"
+windows_amd64 = { url = "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-windows-amd64.exe", sha256 = "0a5abb35f16b18266d6f3991cb69f8933c4449c1eafb475ae57bde554b273ddf" }
+# CI: verifies Trivy's release signature before Trivy is installed (scripts/install-tools.sh).
+linux_amd64 = { url = "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-amd64", sha256 = "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6" }
+
+[kind]
+version = "0.33.0"
+released = "2026-08-26"
+checksums_url = "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64.sha256sum"
+note = "node image kindest/node:v1.37.0 pinned by index digest in docs/pins.md and deploy/k8s/overlays/kind/kind-config.yaml"
+windows_amd64 = { url = "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-windows-amd64", sha256 = "4b22adaa135368c5a465d56bbd8e520cbea87272a06ca00b6078e7b81515c9fc" }
+linux_amd64 = { url = "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64", sha256 = "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d" }
+
+[kubectl]
+version = "1.37.3"
+released = "2026-11-25"
+checksums_url = "https://dl.k8s.io/release/v1.37.3/bin/linux/amd64/kubectl.sha256"
+note = "1.37.4 (2026-12-09) was younger than 14 days; stepped back"
+windows_amd64 = { url = "https://dl.k8s.io/release/v1.37.3/bin/windows/amd64/kubectl.exe", sha256 = "98ee2ce86421b2e2ff24b4d3c081883487694371b8ca2e40e125f413677a5337" }
+linux_amd64 = { url = "https://dl.k8s.io/release/v1.37.3/bin/linux/amd64/kubectl", sha256 = "9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c" }
+
+[zizmor]
+# Python wheel; sha256 from the PyPI JSON API. Long-term home is the hash-locked dev group in uv.lock.
+version = "1.33.1"
+released = "2026-11-22"
+checksums_url = "https://pypi.org/pypi/zizmor/1.33.1/json"
+windows_amd64 = { url = "https://files.pythonhosted.org/packages/35/ee/24f1d8f12ea4df22658978dfbe3d6cdfb01b5420f17a56c1735130f6342f/zizmor-1.33.1-py3-none-win_amd64.whl", sha256 = "1ebbb1111f5d98e6d0a3643afed1d808f880c7b7cbe671b0d08f37a26f0b7b0b" }
+linux_amd64 = { url = "https://files.pythonhosted.org/packages/49/bf/89961bcb9034e7c25af39f6e9d65d37eff9314b49034c2e2bb70ae42d818/zizmor-1.33.1-py3-none-manylinux_2_28_x86_64.whl", sha256 = "49eb92a95347e7da58c3123e4d5b297dbb6fe8ecc328e9db68df14c08e25e151" }
+
+[trivy]
+# 0.76.2 instead of 0.77.0 (released 2026-12-01, younger than 14 days): ruling of 2026-12-11.
+# Never 0.69.4 (CVE-2026-33634; re-read 2026-12-11, affected: =0.69.4 only), nor 0.69.5 or 0.69.6.
+# The release's sigstore signature was verified with cosign 3.1.6 on 2026-12-11 (docs/pins.md);
+# scripts/install-tools.sh verifies it again in CI before installing.
+version = "0.76.2"
+released = "2026-11-05"
+status = "verified"
+checksums_url = "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_checksums.txt"
+windows_amd64 = { url = "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_windows-64bit.zip", sha256 = "691f737a7e5566a673c3a74dab9160552ec32101e953b659e5c77443d16dddb6" }
+linux_amd64 = { url = "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz", sha256 = "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf" }
+darwin_arm64 = { url = "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_macOS-ARM64.tar.gz", sha256 = "ae7ea358326960406b703c77b2ac490190797d80b306b5b50c2a27221da0a5b8" }

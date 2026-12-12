@@ -1,0 +1,15 @@
+# Example only: copy to backend.tf for a real apply. It is not active in this
+# repo, so `terraform init` never tries to reach a bucket.
+#
+# The bucket is the one bootstrap/ creates. `use_lockfile` is S3's native
+# state locking (a .tflock object next to the state); no DynamoDB table.
+
+terraform {
+  backend "s3" {
+    bucket       = "<state bucket name from bootstrap output>"
+    key          = "envs/dev/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

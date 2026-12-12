@@ -1,0 +1,9 @@
+# BM25 only (regex tokenizer); no dense index.
+[retrieval]
+mode = "bm25"
+tokenizer = "regex"
+embed_dim = 1024
+ngram_min = 3
+ngram_max = 5
+candidates = 10
+rrf_k = 60

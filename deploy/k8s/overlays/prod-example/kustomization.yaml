@@ -1,0 +1,15 @@
+# Example production overlay: validated only, never applied.
+# The digest below is a placeholder of zeros; a real deploy sets the digest of
+# the image CI pushed (the pin test allows this one placeholder only).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rag
+resources:
+  - ../../base
+  - ../../otel-collector
+  - hpa.yaml
+  - networkpolicy-egress-https.yaml
+images:
+  - name: rag-api
+    newName: ghcr.io/salarwaleed/eval-gated-rag-deploy
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000

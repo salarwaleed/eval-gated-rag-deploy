@@ -1,0 +1,9 @@
+# The service default: hybrid (dense + BM25 with the regex tokenizer), fused by RRF.
+[retrieval]
+mode = "hybrid"
+tokenizer = "regex"
+embed_dim = 1024
+ngram_min = 3
+ngram_max = 5
+candidates = 10
+rrf_k = 60

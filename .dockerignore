@@ -1,0 +1,11 @@
+# Allow-list: nothing enters the build context unless named below, so .git,
+# notes, mlruns, .env and local caches cannot reach an image by accident.
+*
+!src/
+!pyproject.toml
+!uv.lock
+!data/invoices.json
+!eval/golden.jsonl
+# Bytecode and caches inside src/ stay out too.
+**/__pycache__
+**/*.pyc

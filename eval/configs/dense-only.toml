@@ -1,0 +1,9 @@
+# Dense (hashed character n-grams) only; no BM25.
+[retrieval]
+mode = "dense"
+tokenizer = "regex"
+embed_dim = 1024
+ngram_min = 3
+ngram_max = 5
+candidates = 10
+rrf_k = 60

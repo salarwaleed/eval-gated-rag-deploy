@@ -1,0 +1,27 @@
+# OTLP in from the API, metrics scrape in from client pods, nothing out
+# (the namespace default deny covers egress).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: otel-collector
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: otel-collector
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: rag-api
+      ports:
+        - port: 4318
+          protocol: TCP
+    - from:
+        - podSelector:
+            matchLabels:
+              rag-client: "true"
+      ports:
+        - port: 8889
+          protocol: TCP
+  egress: []

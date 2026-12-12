@@ -1,0 +1,10 @@
+# Negative control: the default with the whitespace tokenizer, the real bug from the source repo.
+# The gate must reject this config.
+[retrieval]
+mode = "hybrid"
+tokenizer = "whitespace"
+embed_dim = 1024
+ngram_min = 3
+ngram_max = 5
+candidates = 10
+rrf_k = 60

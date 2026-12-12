@@ -1,0 +1,39 @@
+{
+  "config_hash": "35aec94e3e2b466f0f20632ba3072a2caa8eb6334543fd0f1ea897bf9c497406",
+  "config_name": "default",
+  "corpus_sha256": "7ed9a8125c3c1ee3073a17af1ea255b5bc791f78f71a09c9907921bfeecf2a45",
+  "golden_sha256": "997ce3556cbb7276e1854b5da6dee7e0c13dc1f820c99fdd8a281b4066056866",
+  "k": 3,
+  "metrics": {
+    "exact_id": {
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "precision": 0.833333,
+      "recall": 0.720833
+    },
+    "field_lookup": {
+      "hit_rate": 0.85,
+      "mrr": 0.716667,
+      "precision": 0.283333,
+      "recall": 0.85
+    },
+    "item_keyword": {
+      "hit_rate": 1.0,
+      "mrr": 0.95,
+      "precision": 0.333333,
+      "recall": 1.0
+    },
+    "overall": {
+      "hit_rate": 0.9625,
+      "mrr": 0.883333,
+      "precision": 0.445833,
+      "recall": 0.892708
+    },
+    "word_form": {
+      "hit_rate": 1.0,
+      "mrr": 0.866667,
+      "precision": 0.333333,
+      "recall": 1.0
+    }
+  }
+}

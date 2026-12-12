@@ -1,0 +1,1638 @@
+{
+  "generator": "scripts/make_corpus.py",
+  "invoices": [
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-06-18",
+      "id": "INV-59027",
+      "invoice_number": "INV-59027",
+      "line_items": [
+        {
+          "description": "Copper wiring (50m)",
+          "quantity": 30,
+          "total": 360.0,
+          "unit_price": 12.0
+        },
+        {
+          "description": "Junction boxes",
+          "quantity": 15,
+          "total": 90.0,
+          "unit_price": 6.0
+        }
+      ],
+      "subtotal": 450.0,
+      "tax": 45.0,
+      "total_due": 495.0
+    },
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-06-25",
+      "id": "INV-70481",
+      "invoice_number": "INV-70481",
+      "line_items": [
+        {
+          "description": "Safety helmets",
+          "quantity": 25,
+          "total": 450.0,
+          "unit_price": 18.0
+        },
+        {
+          "description": "First aid kits",
+          "quantity": 5,
+          "total": 110.0,
+          "unit_price": 22.0
+        }
+      ],
+      "subtotal": 560.0,
+      "tax": 56.0,
+      "total_due": 616.0
+    },
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-06-02",
+      "id": "INV-48213",
+      "invoice_number": "INV-48213",
+      "line_items": [
+        {
+          "description": "Steel brackets (10cm)",
+          "quantity": 120,
+          "total": 300.0,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Delivery fee",
+          "quantity": 1,
+          "total": 40.0,
+          "unit_price": 40.0
+        }
+      ],
+      "subtotal": 340.0,
+      "tax": 34.0,
+      "total_due": 374.0
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-01-04",
+      "id": "INV-88738",
+      "invoice_number": "INV-88738",
+      "line_items": [
+        {
+          "description": "Circuit breakers",
+          "quantity": 146,
+          "total": 584.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Cordless drills",
+          "quantity": 138,
+          "total": 345.0,
+          "unit_price": 2.5
+        }
+      ],
+      "subtotal": 929.0,
+      "tax": 92.9,
+      "total_due": 1021.9
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-01-03",
+      "id": "INV-90443",
+      "invoice_number": "INV-90443",
+      "line_items": [
+        {
+          "description": "Ear defenders",
+          "quantity": 158,
+          "total": 2844.0,
+          "unit_price": 18.0
+        },
+        {
+          "description": "Fuse boxes",
+          "quantity": 39,
+          "total": 2925.0,
+          "unit_price": 75.0
+        }
+      ],
+      "subtotal": 5769.0,
+      "tax": 576.9,
+      "total_due": 6345.9
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-10-12",
+      "id": "INV-55533",
+      "invoice_number": "INV-55533",
+      "line_items": [
+        {
+          "description": "Hi-vis vests",
+          "quantity": 32,
+          "total": 80.0,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Insulation rolls",
+          "quantity": 125,
+          "total": 2750.0,
+          "unit_price": 22.0
+        },
+        {
+          "description": "LED floodlights",
+          "quantity": 123,
+          "total": 2706.0,
+          "unit_price": 22.0
+        }
+      ],
+      "subtotal": 5536.0,
+      "tax": 553.6,
+      "total_due": 6089.6
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-03-04",
+      "id": "INV-21257",
+      "invoice_number": "INV-21257",
+      "line_items": [
+        {
+          "description": "Laser levels",
+          "quantity": 88,
+          "total": 10560.0,
+          "unit_price": 120.0
+        },
+        {
+          "description": "Roof tiles",
+          "quantity": 68,
+          "total": 1496.0,
+          "unit_price": 22.0
+        },
+        {
+          "description": "Safety goggles",
+          "quantity": 178,
+          "total": 712.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Skip hire",
+          "quantity": 133,
+          "total": 166.25,
+          "unit_price": 1.25
+        }
+      ],
+      "subtotal": 12934.25,
+      "tax": 1293.43,
+      "total_due": 14227.68
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-06-05",
+      "id": "INV-79239",
+      "invoice_number": "INV-79239",
+      "line_items": [
+        {
+          "description": "Spirit levels",
+          "quantity": 140,
+          "total": 175.0,
+          "unit_price": 1.25
+        },
+        {
+          "description": "Waste removal",
+          "quantity": 195,
+          "total": 6825.0,
+          "unit_price": 35.0
+        },
+        {
+          "description": "Gravel (1 tonne)",
+          "quantity": 77,
+          "total": 5775.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Polyethylene tubing",
+          "quantity": 24,
+          "total": 2880.0,
+          "unit_price": 120.0
+        }
+      ],
+      "subtotal": 15655.0,
+      "tax": 1565.5,
+      "total_due": 17220.5
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-06-06",
+      "id": "INV-77947",
+      "invoice_number": "INV-77947",
+      "line_items": [
+        {
+          "description": "Oak posts",
+          "quantity": 198,
+          "total": 1188.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "Galvanised steel mesh panels",
+          "quantity": 137,
+          "total": 4795.0,
+          "unit_price": 35.0
+        },
+        {
+          "description": "Brass bolts",
+          "quantity": 200,
+          "total": 7000.0,
+          "unit_price": 35.0
+        }
+      ],
+      "subtotal": 12983.0,
+      "tax": 1298.3,
+      "total_due": 14281.3
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-04-20",
+      "id": "INV-93419",
+      "invoice_number": "INV-93419",
+      "line_items": [
+        {
+          "description": "Oak beams",
+          "quantity": 62,
+          "total": 1116.0,
+          "unit_price": 18.0
+        },
+        {
+          "description": "Pine battens",
+          "quantity": 190,
+          "total": 1140.0,
+          "unit_price": 6.0
+        }
+      ],
+      "subtotal": 2256.0,
+      "tax": 225.6,
+      "total_due": 2481.6
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-08-12",
+      "id": "INV-77847",
+      "invoice_number": "INV-77847",
+      "line_items": [
+        {
+          "description": "Copper clamps",
+          "quantity": 8,
+          "total": 10.0,
+          "unit_price": 1.25
+        },
+        {
+          "description": "Aluminium brackets",
+          "quantity": 72,
+          "total": 1584.0,
+          "unit_price": 22.0
+        },
+        {
+          "description": "Steel plates",
+          "quantity": 67,
+          "total": 402.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "Stainless steel hinges",
+          "quantity": 178,
+          "total": 8544.0,
+          "unit_price": 48.0
+        }
+      ],
+      "subtotal": 10540.0,
+      "tax": 1054.0,
+      "total_due": 11594.0
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-06-12",
+      "id": "INV-68619",
+      "invoice_number": "INV-68619",
+      "line_items": [
+        {
+          "description": "Aluminium nails",
+          "quantity": 57,
+          "total": 142.5,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Steel pipe fittings",
+          "quantity": 59,
+          "total": 1298.0,
+          "unit_price": 22.0
+        }
+      ],
+      "subtotal": 1440.5,
+      "tax": 144.05,
+      "total_due": 1584.55
+    },
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-04-16",
+      "id": "INV-54267",
+      "invoice_number": "INV-54267",
+      "line_items": [
+        {
+          "description": "Stainless steel nails",
+          "quantity": 157,
+          "total": 196.25,
+          "unit_price": 1.25
+        },
+        {
+          "description": "Copper bolts",
+          "quantity": 123,
+          "total": 9225.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Nylon tubing",
+          "quantity": 89,
+          "total": 6675.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Fall arrest harnesses",
+          "quantity": 22,
+          "total": 1650.0,
+          "unit_price": 75.0
+        }
+      ],
+      "subtotal": 17746.25,
+      "tax": 1774.62,
+      "total_due": 19520.87
+    },
+    {
+      "bill_to": "Test Street Developments Ltd",
+      "date": "2026-07-26",
+      "id": "INV-33399",
+      "invoice_number": "INV-33399",
+      "line_items": [
+        {
+          "description": "Dust masks",
+          "quantity": 86,
+          "total": 215.0,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Galvanised steel screws",
+          "quantity": 185,
+          "total": 3330.0,
+          "unit_price": 18.0
+        },
+        {
+          "description": "Copper anchors",
+          "quantity": 119,
+          "total": 2142.0,
+          "unit_price": 18.0
+        },
+        {
+          "description": "Brass washers",
+          "quantity": 191,
+          "total": 477.5,
+          "unit_price": 2.5
+        }
+      ],
+      "subtotal": 6164.5,
+      "tax": 616.45,
+      "total_due": 6780.95
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-03-05",
+      "id": "INV-30821",
+      "invoice_number": "INV-30821",
+      "line_items": [
+        {
+          "description": "Galvanised steel clamps",
+          "quantity": 39,
+          "total": 1872.0,
+          "unit_price": 48.0
+        },
+        {
+          "description": "Work gloves",
+          "quantity": 120,
+          "total": 9000.0,
+          "unit_price": 75.0
+        }
+      ],
+      "subtotal": 10872.0,
+      "tax": 1087.2,
+      "total_due": 11959.2
+    },
+    {
+      "bill_to": "Test Street Developments Ltd",
+      "date": "2026-10-16",
+      "id": "INV-90160",
+      "invoice_number": "INV-90160",
+      "line_items": [
+        {
+          "description": "Copper wiring (25m)",
+          "quantity": 90,
+          "total": 360.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Birch plywood beams",
+          "quantity": 141,
+          "total": 4935.0,
+          "unit_price": 35.0
+        },
+        {
+          "description": "Galvanised steel washers",
+          "quantity": 34,
+          "total": 42.5,
+          "unit_price": 1.25
+        },
+        {
+          "description": "Nylon gaskets",
+          "quantity": 4,
+          "total": 480.0,
+          "unit_price": 120.0
+        }
+      ],
+      "subtotal": 5817.5,
+      "tax": 581.75,
+      "total_due": 6399.25
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-09-24",
+      "id": "INV-23470",
+      "invoice_number": "INV-23470",
+      "line_items": [
+        {
+          "description": "Stainless steel brackets",
+          "quantity": 112,
+          "total": 672.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "PVC conduit",
+          "quantity": 55,
+          "total": 68.75,
+          "unit_price": 1.25
+        }
+      ],
+      "subtotal": 740.75,
+      "tax": 74.08,
+      "total_due": 814.83
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-05-17",
+      "id": "INV-37889",
+      "invoice_number": "INV-37889",
+      "line_items": [
+        {
+          "description": "Copper hooks",
+          "quantity": 196,
+          "total": 9408.0,
+          "unit_price": 48.0
+        },
+        {
+          "description": "Copper rivets",
+          "quantity": 84,
+          "total": 798.0,
+          "unit_price": 9.5
+        }
+      ],
+      "subtotal": 10206.0,
+      "tax": 1020.6,
+      "total_due": 11226.6
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-03-02",
+      "id": "INV-64920",
+      "invoice_number": "INV-64920",
+      "line_items": [
+        {
+          "description": "Aluminium bolts",
+          "quantity": 91,
+          "total": 2002.0,
+          "unit_price": 22.0
+        },
+        {
+          "description": "Equipment hire",
+          "quantity": 170,
+          "total": 8160.0,
+          "unit_price": 48.0
+        },
+        {
+          "description": "Weatherproof enclosures",
+          "quantity": 133,
+          "total": 2394.0,
+          "unit_price": 18.0
+        },
+        {
+          "description": "PVC cable ties",
+          "quantity": 129,
+          "total": 516.0,
+          "unit_price": 4.0
+        }
+      ],
+      "subtotal": 13072.0,
+      "tax": 1307.2,
+      "total_due": 14379.2
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-09-17",
+      "id": "INV-29901",
+      "invoice_number": "INV-29901",
+      "line_items": [
+        {
+          "description": "Stainless steel rivets",
+          "quantity": 113,
+          "total": 452.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Copper hinges",
+          "quantity": 156,
+          "total": 195.0,
+          "unit_price": 1.25
+        }
+      ],
+      "subtotal": 647.0,
+      "tax": 64.7,
+      "total_due": 711.7
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-03-16",
+      "id": "INV-32589",
+      "invoice_number": "INV-32589",
+      "line_items": [
+        {
+          "description": "Oak boards",
+          "quantity": 186,
+          "total": 465.0,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Birch plywood battens",
+          "quantity": 143,
+          "total": 178.75,
+          "unit_price": 1.25
+        },
+        {
+          "description": "Galvanised steel springs",
+          "quantity": 84,
+          "total": 6300.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Polyethylene gaskets",
+          "quantity": 133,
+          "total": 4655.0,
+          "unit_price": 35.0
+        }
+      ],
+      "subtotal": 11598.75,
+      "tax": 1159.88,
+      "total_due": 12758.63
+    },
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-02-18",
+      "id": "INV-73240",
+      "invoice_number": "INV-73240",
+      "line_items": [
+        {
+          "description": "Scaffolding hire",
+          "quantity": 64,
+          "total": 384.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "PVC valves",
+          "quantity": 71,
+          "total": 88.75,
+          "unit_price": 1.25
+        }
+      ],
+      "subtotal": 472.75,
+      "tax": 47.28,
+      "total_due": 520.03
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-08-18",
+      "id": "INV-76547",
+      "invoice_number": "INV-76547",
+      "line_items": [
+        {
+          "description": "Aluminium chains",
+          "quantity": 195,
+          "total": 487.5,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Cedar battens",
+          "quantity": 114,
+          "total": 1368.0,
+          "unit_price": 12.0
+        }
+      ],
+      "subtotal": 1855.5,
+      "tax": 185.55,
+      "total_due": 2041.05
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-10-17",
+      "id": "INV-76263",
+      "invoice_number": "INV-76263",
+      "line_items": [
+        {
+          "description": "Rubber cable ties",
+          "quantity": 178,
+          "total": 1691.0,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Pipe wrenches",
+          "quantity": 116,
+          "total": 4060.0,
+          "unit_price": 35.0
+        }
+      ],
+      "subtotal": 5751.0,
+      "tax": 575.1,
+      "total_due": 6326.1
+    },
+    {
+      "bill_to": "Sample Site Services Inc",
+      "date": "2026-09-08",
+      "id": "INV-72657",
+      "invoice_number": "INV-72657",
+      "line_items": [
+        {
+          "description": "Angle grinders",
+          "quantity": 134,
+          "total": 1273.0,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Aluminium springs",
+          "quantity": 144,
+          "total": 864.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "Polyethylene seals",
+          "quantity": 115,
+          "total": 460.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Sand (1 tonne)",
+          "quantity": 107,
+          "total": 267.5,
+          "unit_price": 2.5
+        }
+      ],
+      "subtotal": 2864.5,
+      "tax": 286.45,
+      "total_due": 3150.95
+    },
+    {
+      "bill_to": "Test Street Developments Ltd",
+      "date": "2026-06-03",
+      "id": "INV-67949",
+      "invoice_number": "INV-67949",
+      "line_items": [
+        {
+          "description": "Rubber valves",
+          "quantity": 62,
+          "total": 1116.0,
+          "unit_price": 18.0
+        },
+        {
+          "description": "Asbestos survey",
+          "quantity": 19,
+          "total": 114.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "Sledgehammers",
+          "quantity": 172,
+          "total": 1634.0,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Galvanised steel pipe fittings",
+          "quantity": 32,
+          "total": 128.0,
+          "unit_price": 4.0
+        }
+      ],
+      "subtotal": 2992.0,
+      "tax": 299.2,
+      "total_due": 3291.2
+    },
+    {
+      "bill_to": "Test Street Developments Ltd",
+      "date": "2026-11-12",
+      "id": "INV-94339",
+      "invoice_number": "INV-94339",
+      "line_items": [
+        {
+          "description": "Nylon sheeting",
+          "quantity": 65,
+          "total": 260.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Steel hooks",
+          "quantity": 120,
+          "total": 720.0,
+          "unit_price": 6.0
+        }
+      ],
+      "subtotal": 980.0,
+      "tax": 98.0,
+      "total_due": 1078.0
+    },
+    {
+      "bill_to": "Sample Site Services Inc",
+      "date": "2026-07-16",
+      "id": "INV-22337",
+      "invoice_number": "INV-22337",
+      "line_items": [
+        {
+          "description": "Polyethylene hoses",
+          "quantity": 171,
+          "total": 1026.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "Nylon conduit",
+          "quantity": 42,
+          "total": 5040.0,
+          "unit_price": 120.0
+        }
+      ],
+      "subtotal": 6066.0,
+      "tax": 606.6,
+      "total_due": 6672.6
+    },
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-07-11",
+      "id": "INV-77581",
+      "invoice_number": "INV-77581",
+      "line_items": [
+        {
+          "description": "Aluminium rivets",
+          "quantity": 51,
+          "total": 612.0,
+          "unit_price": 12.0
+        },
+        {
+          "description": "Brass chains",
+          "quantity": 82,
+          "total": 205.0,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Stainless steel springs",
+          "quantity": 185,
+          "total": 2220.0,
+          "unit_price": 12.0
+        }
+      ],
+      "subtotal": 3037.0,
+      "tax": 303.7,
+      "total_due": 3340.7
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-09-15",
+      "id": "INV-54299",
+      "invoice_number": "INV-54299",
+      "line_items": [
+        {
+          "description": "Steel chains",
+          "quantity": 181,
+          "total": 226.25,
+          "unit_price": 1.25
+        },
+        {
+          "description": "Brass pipe fittings",
+          "quantity": 99,
+          "total": 1188.0,
+          "unit_price": 12.0
+        },
+        {
+          "description": "Polyethylene sheeting",
+          "quantity": 133,
+          "total": 6384.0,
+          "unit_price": 48.0
+        }
+      ],
+      "subtotal": 7798.25,
+      "tax": 779.83,
+      "total_due": 8578.08
+    },
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-02-04",
+      "id": "INV-77143",
+      "invoice_number": "INV-77143",
+      "line_items": [
+        {
+          "description": "Mortar mix",
+          "quantity": 27,
+          "total": 67.5,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Socket sets",
+          "quantity": 68,
+          "total": 646.0,
+          "unit_price": 9.5
+        }
+      ],
+      "subtotal": 713.5,
+      "tax": 71.35,
+      "total_due": 784.85
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-05-25",
+      "id": "INV-33796",
+      "invoice_number": "INV-33796",
+      "line_items": [
+        {
+          "description": "Steel springs",
+          "quantity": 109,
+          "total": 8175.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Stainless steel bolts",
+          "quantity": 67,
+          "total": 1206.0,
+          "unit_price": 18.0
+        }
+      ],
+      "subtotal": 9381.0,
+      "tax": 938.1,
+      "total_due": 10319.1
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-09-19",
+      "id": "INV-80333",
+      "invoice_number": "INV-80333",
+      "line_items": [
+        {
+          "description": "Polyethylene cable ties",
+          "quantity": 180,
+          "total": 2160.0,
+          "unit_price": 12.0
+        },
+        {
+          "description": "Plasterboard sheets",
+          "quantity": 23,
+          "total": 218.5,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Nylon seals",
+          "quantity": 15,
+          "total": 1800.0,
+          "unit_price": 120.0
+        }
+      ],
+      "subtotal": 4178.5,
+      "tax": 417.85,
+      "total_due": 4596.35
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-02-09",
+      "id": "INV-65747",
+      "invoice_number": "INV-65747",
+      "line_items": [
+        {
+          "description": "Brass hinges",
+          "quantity": 163,
+          "total": 407.5,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Brass plates",
+          "quantity": 67,
+          "total": 167.5,
+          "unit_price": 2.5
+        }
+      ],
+      "subtotal": 575.0,
+      "tax": 57.5,
+      "total_due": 632.5
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-08-01",
+      "id": "INV-25948",
+      "invoice_number": "INV-25948",
+      "line_items": [
+        {
+          "description": "Copper washers",
+          "quantity": 142,
+          "total": 2556.0,
+          "unit_price": 18.0
+        },
+        {
+          "description": "PVC hoses",
+          "quantity": 69,
+          "total": 3312.0,
+          "unit_price": 48.0
+        },
+        {
+          "description": "Brass rivets",
+          "quantity": 34,
+          "total": 42.5,
+          "unit_price": 1.25
+        }
+      ],
+      "subtotal": 5910.5,
+      "tax": 591.05,
+      "total_due": 6501.55
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-02-06",
+      "id": "INV-41252",
+      "invoice_number": "INV-41252",
+      "line_items": [
+        {
+          "description": "Oak battens",
+          "quantity": 13,
+          "total": 52.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Rubber gaskets",
+          "quantity": 52,
+          "total": 494.0,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Pine skirting",
+          "quantity": 161,
+          "total": 1529.5,
+          "unit_price": 9.5
+        }
+      ],
+      "subtotal": 2075.5,
+      "tax": 207.55,
+      "total_due": 2283.05
+    },
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-05-15",
+      "id": "INV-36983",
+      "invoice_number": "INV-36983",
+      "line_items": [
+        {
+          "description": "Galvanised steel brackets",
+          "quantity": 173,
+          "total": 692.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Copper screws",
+          "quantity": 70,
+          "total": 840.0,
+          "unit_price": 12.0
+        },
+        {
+          "description": "Stainless steel mesh panels",
+          "quantity": 5,
+          "total": 47.5,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Aluminium hinges",
+          "quantity": 10,
+          "total": 12.5,
+          "unit_price": 1.25
+        }
+      ],
+      "subtotal": 1592.0,
+      "tax": 159.2,
+      "total_due": 1751.2
+    },
+    {
+      "bill_to": "Sample Site Services Inc",
+      "date": "2026-09-07",
+      "id": "INV-76277",
+      "invoice_number": "INV-76277",
+      "line_items": [
+        {
+          "description": "Welding visors",
+          "quantity": 122,
+          "total": 732.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "Steel-toe boots",
+          "quantity": 115,
+          "total": 287.5,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Copper nails",
+          "quantity": 169,
+          "total": 12675.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Brass hooks",
+          "quantity": 111,
+          "total": 8325.0,
+          "unit_price": 75.0
+        }
+      ],
+      "subtotal": 22019.5,
+      "tax": 2201.95,
+      "total_due": 24221.45
+    },
+    {
+      "bill_to": "Test Street Developments Ltd",
+      "date": "2026-07-17",
+      "id": "INV-81553",
+      "invoice_number": "INV-81553",
+      "line_items": [
+        {
+          "description": "Cedar beams",
+          "quantity": 177,
+          "total": 1062.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "Rubber end caps",
+          "quantity": 59,
+          "total": 708.0,
+          "unit_price": 12.0
+        },
+        {
+          "description": "Polyethylene valves",
+          "quantity": 51,
+          "total": 6120.0,
+          "unit_price": 120.0
+        }
+      ],
+      "subtotal": 7890.0,
+      "tax": 789.0,
+      "total_due": 8679.0
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-03-13",
+      "id": "INV-93358",
+      "invoice_number": "INV-93358",
+      "line_items": [
+        {
+          "description": "Galvanised steel plates",
+          "quantity": 14,
+          "total": 56.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Stainless steel hooks",
+          "quantity": 4,
+          "total": 10.0,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Nylon cable ties",
+          "quantity": 161,
+          "total": 19320.0,
+          "unit_price": 120.0
+        }
+      ],
+      "subtotal": 19386.0,
+      "tax": 1938.6,
+      "total_due": 21324.6
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-11-27",
+      "id": "INV-21073",
+      "invoice_number": "INV-21073",
+      "line_items": [
+        {
+          "description": "Galvanised steel chains",
+          "quantity": 130,
+          "total": 9750.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Polyethylene conduit",
+          "quantity": 73,
+          "total": 3504.0,
+          "unit_price": 48.0
+        },
+        {
+          "description": "Aluminium mesh panels",
+          "quantity": 63,
+          "total": 7560.0,
+          "unit_price": 120.0
+        }
+      ],
+      "subtotal": 20814.0,
+      "tax": 2081.4,
+      "total_due": 22895.4
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-08-06",
+      "id": "INV-15929",
+      "invoice_number": "INV-15929",
+      "line_items": [
+        {
+          "description": "PVC end caps",
+          "quantity": 69,
+          "total": 1518.0,
+          "unit_price": 22.0
+        },
+        {
+          "description": "Rubber conduit",
+          "quantity": 1,
+          "total": 9.5,
+          "unit_price": 9.5
+        }
+      ],
+      "subtotal": 1527.5,
+      "tax": 152.75,
+      "total_due": 1680.25
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-09-11",
+      "id": "INV-53113",
+      "invoice_number": "INV-53113",
+      "line_items": [
+        {
+          "description": "Stainless steel chains",
+          "quantity": 9,
+          "total": 85.5,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Copper pipe fittings",
+          "quantity": 56,
+          "total": 672.0,
+          "unit_price": 12.0
+        }
+      ],
+      "subtotal": 757.5,
+      "tax": 75.75,
+      "total_due": 833.25
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-06-13",
+      "id": "INV-10140",
+      "invoice_number": "INV-10140",
+      "line_items": [
+        {
+          "description": "Hard hat liners",
+          "quantity": 122,
+          "total": 1159.0,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Aluminium washers",
+          "quantity": 129,
+          "total": 9675.0,
+          "unit_price": 75.0
+        }
+      ],
+      "subtotal": 10834.0,
+      "tax": 1083.4,
+      "total_due": 11917.4
+    },
+    {
+      "bill_to": "Sample Site Services Inc",
+      "date": "2026-09-25",
+      "id": "INV-42529",
+      "invoice_number": "INV-42529",
+      "line_items": [
+        {
+          "description": "Steel rivets",
+          "quantity": 24,
+          "total": 228.0,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Rubber tubing",
+          "quantity": 23,
+          "total": 92.0,
+          "unit_price": 4.0
+        }
+      ],
+      "subtotal": 320.0,
+      "tax": 32.0,
+      "total_due": 352.0
+    },
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-01-13",
+      "id": "INV-86913",
+      "invoice_number": "INV-86913",
+      "line_items": [
+        {
+          "description": "PVC seals",
+          "quantity": 77,
+          "total": 731.5,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Steel bolts",
+          "quantity": 162,
+          "total": 972.0,
+          "unit_price": 6.0
+        }
+      ],
+      "subtotal": 1703.5,
+      "tax": 170.35,
+      "total_due": 1873.85
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-09-28",
+      "id": "INV-86753",
+      "invoice_number": "INV-86753",
+      "line_items": [
+        {
+          "description": "Brass nails",
+          "quantity": 169,
+          "total": 20280.0,
+          "unit_price": 120.0
+        },
+        {
+          "description": "Aluminium pipe fittings",
+          "quantity": 153,
+          "total": 2754.0,
+          "unit_price": 18.0
+        }
+      ],
+      "subtotal": 23034.0,
+      "tax": 2303.4,
+      "total_due": 25337.4
+    },
+    {
+      "bill_to": "Test Street Developments Ltd",
+      "date": "2026-03-10",
+      "id": "INV-74774",
+      "invoice_number": "INV-74774",
+      "line_items": [
+        {
+          "description": "Pine boards",
+          "quantity": 159,
+          "total": 11925.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Cement bags",
+          "quantity": 38,
+          "total": 47.5,
+          "unit_price": 1.25
+        },
+        {
+          "description": "Stainless steel washers",
+          "quantity": 184,
+          "total": 6440.0,
+          "unit_price": 35.0
+        },
+        {
+          "description": "Cedar boards",
+          "quantity": 161,
+          "total": 2898.0,
+          "unit_price": 18.0
+        }
+      ],
+      "subtotal": 21310.5,
+      "tax": 2131.05,
+      "total_due": 23441.55
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-03-17",
+      "id": "INV-76262",
+      "invoice_number": "INV-76262",
+      "line_items": [
+        {
+          "description": "Extension reels",
+          "quantity": 146,
+          "total": 182.5,
+          "unit_price": 1.25
+        },
+        {
+          "description": "Paint (20L)",
+          "quantity": 176,
+          "total": 8448.0,
+          "unit_price": 48.0
+        },
+        {
+          "description": "Galvanised steel hooks",
+          "quantity": 183,
+          "total": 13725.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Rubber sheeting",
+          "quantity": 178,
+          "total": 13350.0,
+          "unit_price": 75.0
+        }
+      ],
+      "subtotal": 35705.5,
+      "tax": 3570.55,
+      "total_due": 39276.05
+    },
+    {
+      "bill_to": "Sample Site Services Inc",
+      "date": "2026-01-02",
+      "id": "INV-21153",
+      "invoice_number": "INV-21153",
+      "line_items": [
+        {
+          "description": "Oak skirting",
+          "quantity": 164,
+          "total": 1968.0,
+          "unit_price": 12.0
+        },
+        {
+          "description": "Aluminium screws",
+          "quantity": 27,
+          "total": 486.0,
+          "unit_price": 18.0
+        }
+      ],
+      "subtotal": 2454.0,
+      "tax": 245.4,
+      "total_due": 2699.4
+    },
+    {
+      "bill_to": "Sample Site Services Inc",
+      "date": "2026-01-21",
+      "id": "INV-83207",
+      "invoice_number": "INV-83207",
+      "line_items": [
+        {
+          "description": "Crane hire",
+          "quantity": 161,
+          "total": 5635.0,
+          "unit_price": 35.0
+        },
+        {
+          "description": "Aluminium hooks",
+          "quantity": 175,
+          "total": 1050.0,
+          "unit_price": 6.0
+        }
+      ],
+      "subtotal": 6685.0,
+      "tax": 668.5,
+      "total_due": 7353.5
+    },
+    {
+      "bill_to": "Test Street Developments Ltd",
+      "date": "2026-01-15",
+      "id": "INV-44575",
+      "invoice_number": "INV-44575",
+      "line_items": [
+        {
+          "description": "Copper chains",
+          "quantity": 192,
+          "total": 6720.0,
+          "unit_price": 35.0
+        },
+        {
+          "description": "Cable trays",
+          "quantity": 138,
+          "total": 345.0,
+          "unit_price": 2.5
+        }
+      ],
+      "subtotal": 7065.0,
+      "tax": 706.5,
+      "total_due": 7771.5
+    },
+    {
+      "bill_to": "Example Builders Ltd",
+      "date": "2026-02-24",
+      "id": "INV-78942",
+      "invoice_number": "INV-78942",
+      "line_items": [
+        {
+          "description": "PVC connectors",
+          "quantity": 122,
+          "total": 1159.0,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Stainless steel plates",
+          "quantity": 20,
+          "total": 190.0,
+          "unit_price": 9.5
+        },
+        {
+          "description": "Tape measures",
+          "quantity": 61,
+          "total": 7320.0,
+          "unit_price": 120.0
+        },
+        {
+          "description": "Knee pads",
+          "quantity": 194,
+          "total": 1164.0,
+          "unit_price": 6.0
+        }
+      ],
+      "subtotal": 9833.0,
+      "tax": 983.3,
+      "total_due": 10816.3
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-08-16",
+      "id": "INV-95187",
+      "invoice_number": "INV-95187",
+      "line_items": [
+        {
+          "description": "Aluminium clamps",
+          "quantity": 20,
+          "total": 440.0,
+          "unit_price": 22.0
+        },
+        {
+          "description": "Stainless steel anchors",
+          "quantity": 176,
+          "total": 1672.0,
+          "unit_price": 9.5
+        },
+        {
+          "description": "PVC sheeting",
+          "quantity": 197,
+          "total": 246.25,
+          "unit_price": 1.25
+        }
+      ],
+      "subtotal": 2358.25,
+      "tax": 235.83,
+      "total_due": 2594.08
+    },
+    {
+      "bill_to": "Test Street Developments Ltd",
+      "date": "2026-11-07",
+      "id": "INV-92941",
+      "invoice_number": "INV-92941",
+      "line_items": [
+        {
+          "description": "Rubber seals",
+          "quantity": 154,
+          "total": 616.0,
+          "unit_price": 4.0
+        },
+        {
+          "description": "Rubber connectors",
+          "quantity": 85,
+          "total": 807.5,
+          "unit_price": 9.5
+        }
+      ],
+      "subtotal": 1423.5,
+      "tax": 142.35,
+      "total_due": 1565.85
+    },
+    {
+      "bill_to": "Placeholder Facilities Co",
+      "date": "2026-10-19",
+      "id": "INV-49900",
+      "invoice_number": "INV-49900",
+      "line_items": [
+        {
+          "description": "Stainless steel pipe fittings",
+          "quantity": 4,
+          "total": 88.0,
+          "unit_price": 22.0
+        },
+        {
+          "description": "Nylon connectors",
+          "quantity": 16,
+          "total": 352.0,
+          "unit_price": 22.0
+        }
+      ],
+      "subtotal": 440.0,
+      "tax": 44.0,
+      "total_due": 484.0
+    },
+    {
+      "bill_to": "Demo Renovations LLC",
+      "date": "2026-02-23",
+      "id": "INV-98080",
+      "invoice_number": "INV-98080",
+      "line_items": [
+        {
+          "description": "Polyethylene end caps",
+          "quantity": 173,
+          "total": 3806.0,
+          "unit_price": 22.0
+        },
+        {
+          "description": "Brass screws",
+          "quantity": 75,
+          "total": 9000.0,
+          "unit_price": 120.0
+        }
+      ],
+      "subtotal": 12806.0,
+      "tax": 1280.6,
+      "total_due": 14086.6
+    },
+    {
+      "bill_to": "Sample Site Services Inc",
+      "date": "2026-08-15",
+      "id": "INV-47426",
+      "invoice_number": "INV-47426",
+      "line_items": [
+        {
+          "description": "Wall sockets",
+          "quantity": 197,
+          "total": 492.5,
+          "unit_price": 2.5
+        },
+        {
+          "description": "Steel anchors",
+          "quantity": 141,
+          "total": 846.0,
+          "unit_price": 6.0
+        },
+        {
+          "description": "Floor tiles",
+          "quantity": 80,
+          "total": 200.0,
+          "unit_price": 2.5
+        }
+      ],
+      "subtotal": 1538.5,
+      "tax": 153.85,
+      "total_due": 1692.35
+    },
+    {
+      "bill_to": "Test Street Developments Ltd",
+      "date": "2026-07-07",
+      "id": "INV-45213",
+      "invoice_number": "INV-45213",
+      "line_items": [
+        {
+          "description": "PVC tubing",
+          "quantity": 20,
+          "total": 960.0,
+          "unit_price": 48.0
+        },
+        {
+          "description": "Brass clamps",
+          "quantity": 24,
+          "total": 96.0,
+          "unit_price": 4.0
+        }
+      ],
+      "subtotal": 1056.0,
+      "tax": 105.6,
+      "total_due": 1161.6
+    },
+    {
+      "bill_to": "Fictional Contracting Co",
+      "date": "2026-05-12",
+      "id": "INV-78690",
+      "invoice_number": "INV-78690",
+      "line_items": [
+        {
+          "description": "Steel mesh panels",
+          "quantity": 155,
+          "total": 11625.0,
+          "unit_price": 75.0
+        },
+        {
+          "description": "Brass anchors",
+          "quantity": 131,
+          "total": 1244.5,
+          "unit_price": 9.5
+        }
+      ],
+      "subtotal": 12869.5,
+      "tax": 1286.95,
+      "total_due": 14156.45
+    }
+  ],
+  "seed": 7
+}

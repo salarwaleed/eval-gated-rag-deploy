@@ -1,0 +1,5 @@
+# The corpus and golden set are hashed (MLflow params, baseline.json), so their
+# bytes must be the same on Windows and Linux checkouts.
+*.json text eol=lf
+*.jsonl text eol=lf
+*.toml text eol=lf

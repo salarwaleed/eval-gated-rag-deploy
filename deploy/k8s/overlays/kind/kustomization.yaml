@@ -1,0 +1,27 @@
+# kind overlay: the image is loaded into the node by scripts/e2e/30-kind-up.sh,
+# never pulled. scripts/e2e/40-deploy.sh sets the exact name and tag.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rag
+resources:
+  - ../../base
+  - ../../otel-collector
+  - smoke-job.yaml
+images:
+  - name: rag-api
+    newTag: e2e
+patches:
+  - target:
+      kind: Deployment
+      name: rag-api
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never
+  - target:
+      kind: Job
+      name: rag-smoke
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never

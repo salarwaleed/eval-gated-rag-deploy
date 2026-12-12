@@ -1,0 +1,18 @@
+# Terraform state and local variables (plan section 3)
+*.auto.tfvars
+*.tfstate*
+.terraform/
+# Eval and tracking outputs, made fresh in CI
+mlruns/
+eval-out/
+eval-results*.json
+# Secrets
+.env
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# e2e script outputs
+out/

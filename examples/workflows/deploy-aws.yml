@@ -1,0 +1,95 @@
+# EXAMPLE ONLY. NEVER RUN. This file is outside .github/workflows/, so GitHub
+# never runs it. It shows how the image CI published would reach ECS Fargate
+# with no stored AWS keys: the job gets a short-lived GitHub OIDC token,
+# exchanges it for the deploy role from infra/terraform/bootstrap, copies the
+# image to ECR and rolls the service. See docs/aws-deploy-decision.md.
+#
+# Before it could run (all of it the repository owner's own steps):
+#   - apply infra/terraform/bootstrap and envs/dev;
+#   - create the `production` environment limited to main, with a required
+#     reviewer. That reviewer is the real lock on the role: any job naming
+#     this environment gets a token the role trusts;
+#   - set repository variables AWS_DEPLOY_ROLE_ARN and AWS_ECR_REPOSITORY_URL;
+#   - copy this file into .github/workflows/.
+#
+# OIDC is done with curl and the runner's AWS CLI, so no extra action is needed.
+
+name: deploy-aws (example, never run)
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full commit SHA of an image CI pushed to GHCR (tag sha-<first 7>)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: us-east-1
+      CLUSTER: rag-dev
+      SERVICE: rag-dev
+      ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+      ECR_REPOSITORY_URL: ${{ vars.AWS_ECR_REPOSITORY_URL }}
+      COMMIT: ${{ inputs.commit }}
+    steps:
+      # One step on purpose: the AWS credentials live only in this shell and
+      # are never written to GITHUB_ENV or a file.
+      - name: Assume the deploy role, copy the image to ECR, roll the service
+        run: |
+          set -euo pipefail
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "commit must be a full SHA" >&2; exit 1; }
+          tag="sha-${COMMIT::7}"
+          source_image="ghcr.io/${GITHUB_REPOSITORY,,}:$tag"
+          target_image="$ECR_REPOSITORY_URL:$tag"
+
+          token=$(curl --fail --silent --show-error \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r '.value')
+          echo "::add-mask::$token"
+          creds=$(aws sts assume-role-with-web-identity \
+            --role-arn "$ROLE_ARN" \
+            --role-session-name "github-$GITHUB_RUN_ID" \
+            --web-identity-token "$token" \
+            --duration-seconds 900 \
+            --query Credentials --output json)
+          AWS_ACCESS_KEY_ID=$(jq -r .AccessKeyId <<< "$creds")
+          AWS_SECRET_ACCESS_KEY=$(jq -r .SecretAccessKey <<< "$creds")
+          AWS_SESSION_TOKEN=$(jq -r .SessionToken <<< "$creds")
+          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          echo "::add-mask::$AWS_SESSION_TOKEN"
+          export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
+          unset token creds
+
+          # Public GHCR package (decision D2); a private one would need a login.
+          docker pull "$source_image"
+          docker tag "$source_image" "$target_image"
+          aws ecr get-login-password --region "$AWS_REGION" \
+            | docker login --username AWS --password-stdin "${ECR_REPOSITORY_URL%%/*}"
+          docker push "$target_image"
+          digest=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$target_image" \
+            | grep -m 1 "^$ECR_REPOSITORY_URL@sha256:")
+
+          # New revision of the same family with only the image changed.
+          aws ecs describe-task-definition --task-definition "$SERVICE" \
+            --query taskDefinition --output json \
+            | jq --arg image "$digest" '
+                .containerDefinitions[0].image = $image
+                | {family, taskRoleArn, executionRoleArn, networkMode, containerDefinitions,
+                   volumes, requiresCompatibilities, cpu, memory, runtimePlatform}' \
+            > taskdef.json
+          revision=$(aws ecs register-task-definition --cli-input-json file://taskdef.json \
+            --query taskDefinition.taskDefinitionArn --output text)
+          aws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" \
+            --task-definition "$revision" > /dev/null
+          aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE"
+          echo "deployed $digest as $revision"

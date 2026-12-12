@@ -1,0 +1,34 @@
+# Written by `python -m ragapi.eval.gate --write-baseline` from the default config.
+# Each floor is the baseline value minus 0.03, rounded down to 4 places.
+# A gated metric must be >= its floor and >= its baseline minus max_drop (0.01).
+max_drop = 0.01
+
+[floors.overall]
+recall = 0.8627
+hit_rate = 0.9325
+mrr = 0.8533
+precision = 0.4158
+
+[floors.exact_id]
+recall = 0.6908
+hit_rate = 0.9700
+mrr = 0.9700
+precision = 0.8033
+
+[floors.field_lookup]
+recall = 0.8200
+hit_rate = 0.8200
+mrr = 0.6866
+precision = 0.2533
+
+[floors.item_keyword]
+recall = 0.9700
+hit_rate = 0.9700
+mrr = 0.9200
+precision = 0.3033
+
+[floors.word_form]
+recall = 0.9700
+hit_rate = 0.9700
+mrr = 0.8366
+precision = 0.3033
